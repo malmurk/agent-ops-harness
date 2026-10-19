@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm-bge-m3-gpu"
+version = "0.1.0"
+description = "llm embedding plugin that routes bge-m3 embeddings to a local GPU (llama.cpp Vulkan) server"
+requires-python = ">=3.9"
+dependencies = ["llm"]
+
+[project.entry-points.llm]
+bge_m3_gpu = "llm_bge_m3_gpu"
+
+[tool.setuptools]
+py-modules = ["llm_bge_m3_gpu"]

@@ -1,0 +1,60 @@
+{
+  "_comment": "Merge into <your project>/.claude/settings.json. Replace <HARNESS_HOME> with the absolute path of this repo (forward slashes). $CLAUDE_PROJECT_DIR is set by Claude Code and becomes the knowledge-base root unless HARNESS_KB_ROOT says otherwise.",
+  "_comment_permissions": "Read-only retrieval + reindex commands are pre-allowed so no model stalls on a permission prompt before running the RAG. Keep destructive-command deny rules in your user-level settings; never weaken them here.",
+  "permissions": {
+    "allow": [
+      "Bash(<HARNESS_HOME>/rag/rag-query.sh:*)",
+      "Bash(bash <HARNESS_HOME>/rag/rag-query.sh:*)",
+      "Bash(<HARNESS_HOME>/rag/index-docs.sh:*)",
+      "Bash(bash <HARNESS_HOME>/rag/index-docs.sh:*)",
+      "Bash(git status:*)",
+      "Bash(git log:*)",
+      "Bash(git diff:*)",
+      "Bash(git show:*)",
+      "Bash(git branch:*)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"<HARNESS_HOME>/hooks/session-start.sh\""
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"<HARNESS_HOME>/hooks/user-prompt-rag.sh\""
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"<HARNESS_HOME>/hooks/pre-edit-archive-guard.sh\""
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"<HARNESS_HOME>/hooks/stop-reindex-docs.sh\""
+          }
+        ]
+      }
+    ]
+  }
+}

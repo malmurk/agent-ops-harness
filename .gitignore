@@ -1,0 +1,33 @@
+# Local configuration (paths, spokes)
+harness.env
+rag/spokes.conf
+
+# RAG runtime state (indexes are local-only)
+.llm/
+
+# GPU embedding server: vendored binaries, model weights, runtime artifacts
+gpu-embed/llama-vulkan/
+gpu-embed/models/
+*.gguf
+*.pid
+*.lock
+*.log
+
+# Python build artifacts
+__pycache__/
+*.egg-info/
+build/
+dist/
+
+# Secrets never belong here
+.env
+.env.*
+keys/
+*.pem
+*.key
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,33 @@
+{
+  "name": "model-router",
+  "version": "0.1.0",
+  "author": {
+    "name": "Cătălin Friptu"
+  },
+  "description": "Routes each subagent (Agent tool call): read-only lookups/extraction to haiku/low, everything else to opus at a role effort, risky work (security, money, data, deploy, review, architecture) to opus/high. Logs every decision.",
+  "userConfig": {
+    "projects": {
+      "type": "string",
+      "title": "Governed projects",
+      "description": "Semicolon-separated project roots where routing applies, e.g. /path/to/kb;/path/to/app. Empty = govern nothing; other sessions are left alone.",
+      "default": ""
+    },
+    "mode": {
+      "type": "string",
+      "title": "Mode",
+      "description": "enforce = rewrite model/effort; log = decide and log only; off = do nothing.",
+      "default": "enforce",
+      "options": [
+        "enforce",
+        "log",
+        "off"
+      ]
+    },
+    "logFile": {
+      "type": "string",
+      "title": "Decision log file",
+      "description": "Absolute path of a JSONL mirror of the last 300 routing decisions. Empty = keep them in the mod store only.",
+      "default": ""
+    }
+  }
+}
