@@ -106,7 +106,7 @@ Paths are never hard-coded. Every script reads `harness.env` (gitignored) and en
 - **Windows + Git Bash only, as tested.** The bash is POSIX-ish but calls `powershell.exe`, `cygpath` and Windows-style Python paths. Linux/macOS would need a different server launcher.
 - **AMD + Vulkan.** The embedding server was tuned for a consumer AMD GPU through llama.cpp's Vulkan backend. Other GPUs should work with the matching llama.cpp build, but haven't been tested.
 - **Small eval.** The retrieval query set is small and hand-built by the corpus author. See `docs/eval.md`.
-- **`router/` and parts of `docs/eval.md` and the model-routing ADR describe the retired router** as it was in October 2026; they are history, not current state.
+- **`router/` and the model-routing ADR describe the retired router** as it was in October 2026; they are history, not current state.
 - **Partial extract.** Other workspace pieces (a cache keep-alive mod, project-specific reviewer agents, scheduled checks) are referenced in the ADRs but not included.
 
 ## License

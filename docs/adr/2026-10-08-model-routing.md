@@ -1,6 +1,6 @@
 # Subagent model routing: cheap / standard / critical, enforced by the model-router mod
 
-**Status:** Accepted
+**Status:** Retired 2026-10-20 (the router's own log showed no savings)
 **Date:** 2026-10-08
 **Deciders:** Cătălin Friptu (asked for it), Claude (research + implementation)
 
@@ -94,4 +94,4 @@ Changes:
 
 Not changed: main-session effort stays `high` (the owner's quality call).
 
-**Outcome so far:** 183 routing decisions logged (see `docs/eval.md`).
+**Outcome:** retired 2026-10-20. The decision log showed no savings; the code stays in `router/` as a record.

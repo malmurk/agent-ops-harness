@@ -1,5 +1,7 @@
 # model-router (Claude Code mod)
 
+> **Retired 2026-10-20.** Kept for reference: its own decision log showed it saved nothing, so it no longer runs. Everything below describes it as it was in October 2026.
+
 Picks the model and effort for every subagent dispatched through the Agent tool, before it spawns. Pure regex rules, no LLM call, so routing costs zero tokens. Rationale: `docs/adr/2026-10-08-model-routing.md`.
 
 | Level | Model / effort | Typical work |

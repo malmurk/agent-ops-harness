@@ -32,16 +32,16 @@ What was measured on the live harness, how, and what it does and doesn't show. E
 - The reindex speedup comes from the incremental indexer: a content-hash manifest, re-embedding only changed files, and an explicit stale-ID delete pass.
 - Single machine, one consumer AMD GPU (Vulkan backend), Windows + Git Bash. Not measured anywhere else.
 
-## 3. Token spend and the zero-token router
+## 3. Token spend and the retired router
 
 **Analysis.** All local Claude Code transcripts in the analysis window, **7.7B tokens**, were broken down by cost component. **96% of tokens were cache re-reads of context**, not generation. That reframed the problem: the window is drained by long-lived contexts, idle-cache rewrites and subagent overhead, not by thinking. It drove the token-hygiene rules in `skills/orchestrating-agents/SKILL.md` and the cache TTL settings.
 
-**Router.** Per-subagent model/effort routing is done by deterministic regexes in a Claude Code mod (`router/`), so the routing itself costs zero tokens. **183 routing decisions** have been logged (agent type, level, model, effort, reason, what changed).
+**Router (retired 2026-10-20).** Per-subagent model/effort routing was done by deterministic regexes in a Claude Code mod (`router/`), so the routing itself cost zero tokens. Its own decision log showed it saved nothing, so it was removed. The code and tests stay in `router/` as a record.
 
-**What this does not show.** The decision count is usage, not accuracy: no labelled set of "correct" routes exists, and no before/after spend comparison is claimed here. The unit tests (`router/tests/route.test.ts`) pin the rules' behaviour, not their real-world quality.
+**What this does not show.** No labelled set of "correct" routes existed, and no before/after spend comparison is claimed here. The unit tests (`router/tests/route.test.ts`) pin the rules' behaviour, not their real-world quality.
 
 ## Reproducing
 
 - Retrieval: build an index with `rag/index-docs.sh --full`, then run your own query set through `rag/rag-query.sh --json` and score the rank of each target `id`. The original query set references private documents and is not published.
 - Latency: `time rag/rag-query.sh "<query>"` with the server warm (`gpu-embed/start-server.ps1` already run), and `time rag/index-docs.sh` after touching one doc.
-- Router: `claude plugin test router` (pure tests, no network).
+- Router (retired): `claude plugin test router` (pure tests, no network).

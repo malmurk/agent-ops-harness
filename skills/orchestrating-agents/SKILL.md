@@ -33,7 +33,7 @@ Three levels (ADR `docs/adr/2026-10-08-model-routing.md`):
 | standard | `opus` / role effort: builder `medium`, research `low` | normal implementation, bug fixes, web research, anything not clearly cheap or critical |
 | critical | `opus` / `high` | security, auth/secrets, money, migrations/data loss, deploy/release, concurrency/flaky, architecture, review/verification, ML calibration, legal; every reviewer, auditor, verifier, `lead`, `Plan` |
 
-- **In governed projects the `model-router` mod applies this automatically** to every Agent call (`router/` in this repo). It reads the description and the brief's first ~400 characters, so **put the objective first** and keep boilerplate (rules, "never touch auth") below it. Override with `[route:cheap|standard|critical]` in the prompt or an explicit `model`. Neither goes below a critical floor. Elsewhere, set `model`/`effort` on the Agent call yourself by the same table.
+- **Set `model`/`effort` on the Agent call yourself** by this table. (The `model-router` mod in `router/` did this automatically until it was retired on 2026-10-20: its own log showed no savings.)
 - **Sonnet is not a default:** it is cheaper per token, but Opus at lower effort usually wins per solved task.
 - **Haiku never produces evidence.** No gate verdicts, reviews or "it works" claims from a cheap agent; you or an Opus agent check its output.
 - **Escalate on a failure signal, not up front.** When a cheap or standard agent's result fails its check (gate red, wrong answer, BLOCKED), re-dispatch one level up with the failure output. Don't retry at the same level, and don't pre-emptively send everything to critical.
@@ -55,7 +55,7 @@ A transcript analysis of 7.7B tokens found **96% of tokens were cache re-reads o
 
 Write each brief so a fresh agent can rerun it verbatim after a crash:
 
-1. **First line: the objective in one sentence** (it is also what the router classifies), plus what done looks like (the observable result).
+1. **First line: the objective in one sentence**, plus what done looks like (the observable result).
 2. Inputs as paths or URLs; never paste file contents.
 3. The project rules that matter for this task. Agents load CLAUDE.md/AGENTS.md but not your conversation.
 4. Report contract: verdict first, then `file:line`/URL findings, with a line cap.
